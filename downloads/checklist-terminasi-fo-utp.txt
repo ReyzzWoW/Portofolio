@@ -1,0 +1,17 @@
+=====================================================================
+STUDI KASUS 3: STANDAR TERMINASI FIBER OPTIK, UTP & KOAKSIAL
+Oleh: Tobar Raihan (XI TKJ 2 - SMKN 1 Tambelang)
+=====================================================================
+
+A. TERMINASI KABEL UTP (CAT5E / CAT6)
+   1. Kupas jaket luar kabel sepanjang +- 2 cm tanpa melukai isolasi inti.
+   2. Susun urutan warna standar T568B:
+      Putih-Oranye | Oranye | Putih-Hijau | Biru | Putih-Biru | Hijau | Putih-Cokelat | Cokelat
+   3. Ratakan ujung kabel hingga +- 1.2 cm, masukkan penuh ke konektor RJ-45.
+   4. Crimping hingga pin tembaga mengunci dan uji dengan LAN Cable Tester (Pin 1-8 menyala berurutan).
+
+B. TERMINASI & PENANGANAN KABEL FIBER OPTIK (DROP CORE / PATCH CORD)
+   1. Kupas pelindung luar & cladding menggunakan Miller Stripper sesuai ukuran.
+   2. Bersihkan core serat kaca dengan tisu bebas serat + alkohol isopropil (IPA) 99%.
+   3. Potong presisi menggunakan Fiber Cleaver (sudut potong < 0.5 derajat).
+   4. Pasang Fast Connector SC/UPC atau lakukan Fusion Splicing, lalu verifikasi dengan Visual Fault Locator (VFL) & Optical Power Meter (OPM).

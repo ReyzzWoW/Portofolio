@@ -1,0 +1,19 @@
+=====================================================================
+STUDI KASUS 4: IMPLEMENTASI LINUX DUAL-BOOT UEFI/GPT & VENTOY
+Oleh: Tobar Raihan (XI TKJ 2 - SMKN 1 Tambelang)
+=====================================================================
+
+1. Persiapan Media USB Bootable Multi-ISO:
+   $ lsblk -f
+   $ sudo dd if=linuxmint-64bit.iso of=/dev/sdX bs=4M status=progress oflag=sync
+
+2. Struktur Partisi Dual-Boot Aman (UEFI/GPT):
+   - /dev/sda1 : EFI System Partition (FAT32, 512 MB - Jangan diformat)
+   - /dev/sda2 : Windows OS (NTFS)
+   - /dev/sda3 : Linux Root / (EXT4)
+   - /dev/sda4 : Linux Swap (2 GB - 4 GB)
+
+3. Verifikasi & Administrasi CLI Pasca-Instalasi:
+   - ip -br addr show       (Cek status interface jaringan)
+   - ip route               (Cek default gateway)
+   - chmod 750 script.sh    (Pengaturan izin eksekusi file)
