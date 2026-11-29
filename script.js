@@ -1,340 +1,404 @@
-/* =========================
-   LOADING SCREEN
-========================= */
-
 window.addEventListener("load", () => {
-
-    const loader = document.querySelector(".loader");
-
-    setTimeout(() => {
-        loader.classList.add("hide");
-    }, 700);
-
+  const loader = document.querySelector(".loader");
+  if (!loader) {
+    document.body.classList.add("loaded");
+    return;
+  }
+  setTimeout(() => {
+    loader.classList.add("hide");
+    document.body.classList.add("loaded");
+  }, 550);
 });
 
-
-/* =========================
-   TYPING EFFECT
-========================= */
-
 const typingElement = document.getElementById("typing");
-
-const words = [
-    "Web Developer",
-    "Programmer",
+if (typingElement) {
+  const words = [
     "Network Enthusiast",
-    "TKJ Student"
-];
+    "TKJ Student",
+    "Linux Learner",
+    "Web Developer (pemula)"
+  ];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-
-function typingEffect() {
-
+  function typeLoop() {
     const currentWord = words[wordIndex];
 
     if (!deleting) {
+      typingElement.textContent = currentWord.slice(0, charIndex + 1);
+      charIndex++;
 
-        typingElement.textContent =
-            currentWord.substring(0, charIndex + 1);
-
-        charIndex++;
-
-        if (charIndex === currentWord.length) {
-
-            deleting = true;
-
-            setTimeout(typingEffect, 1500);
-
-            return;
-        }
-
+      if (charIndex === currentWord.length) {
+        deleting = true;
+        setTimeout(typeLoop, 1500);
+        return;
+      }
     } else {
+      typingElement.textContent = currentWord.slice(0, charIndex - 1);
+      charIndex--;
 
-        typingElement.textContent =
-            currentWord.substring(0, charIndex - 1);
-
-        charIndex--;
-
-        if (charIndex === 0) {
-
-            deleting = false;
-
-            wordIndex++;
-
-            if (wordIndex >= words.length) {
-                wordIndex = 0;
-            }
-
-        }
-
+      if (charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
     }
 
-    const speed = deleting ? 50 : 100;
+    setTimeout(typeLoop, deleting ? 50 : 100);
+  }
 
-    setTimeout(typingEffect, speed);
+  typeLoop();
 }
 
-typingEffect();
+const menuButton = document.getElementById("menuButton");
+const navMenu = document.querySelector(".nav-menu");
 
+if (menuButton && navMenu) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("active");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
 
-/* =========================
-   NAVBAR
-========================= */
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// Beri jeda bertahap (stagger) pada kartu di dalam grid sebelum di-observe
+document.querySelectorAll(".skills-grid .reveal, .projects-grid .reveal").forEach((card, index) => {
+  card.style.setProperty("--delay", `${(index % 3) * 0.1}s`);
+});
+
+const revealElements = document.querySelectorAll(".reveal");
+if (revealElements.length > 0) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    },
+    { threshold: 0.14 }
+  );
+
+  revealElements.forEach((el) => observer.observe(el));
+}
 
 const navbar = document.querySelector(".navbar");
+const backTop = document.getElementById("backTop");
+const scrollProgress = document.getElementById("scrollProgress");
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-link");
+let scrollTicking = false;
 
-window.addEventListener("scroll", () => {
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
 
-    if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-    } else {
-        navbar.classList.remove("scrolled");
-    }
+    requestAnimationFrame(() => {
+      const scrollPos = window.scrollY;
+      document.documentElement.style.setProperty("--scroll-y", `${scrollPos}px`);
 
-});
+      if (scrollProgress) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? scrollPos / maxScroll : 0;
+        scrollProgress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+      }
 
+      if (navbar) {
+        navbar.classList.toggle("scrolled", scrollPos > 50);
+      }
 
-/* =========================
-   MOBILE MENU
-========================= */
+      if (backTop) {
+        backTop.classList.toggle("show", scrollPos > 500);
+      }
 
-const menuButton =
-    document.getElementById("menuButton");
+      if (sections.length > 0 && navLinks.length > 0) {
+        let currentSection = "";
 
-const navMenu =
-    document.querySelector(".nav-menu");
+        sections.forEach((section) => {
+          const top = section.offsetTop - 150;
+          const height = section.clientHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentSection = section.getAttribute("id");
+          }
+        });
 
-menuButton.addEventListener("click", () => {
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${currentSection}`
+          );
+        });
+      }
 
-    navMenu.classList.toggle("active");
-
-});
-
-
-/* Close menu after click */
-
-document.querySelectorAll(".nav-link").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navMenu.classList.remove("active");
-
+      scrollTicking = false;
     });
-
-});
-
-
-/* =========================
-   SCROLL REVEAL
-========================= */
-
-const revealElements =
-    document.querySelectorAll(".reveal");
-
-
-const observer =
-    new IntersectionObserver(
-
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("visible");
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.15
-        }
-
-    );
-
-
-revealElements.forEach(element => {
-
-    observer.observe(element);
-
-});
-
-
-/* =========================
-   ACTIVE NAVIGATION
-========================= */
-
-const sections =
-    document.querySelectorAll("section");
-
-const navLinks =
-    document.querySelectorAll(".nav-link");
-
-
-window.addEventListener("scroll", () => {
-
-    let currentSection = "";
-
-    sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 150;
-
-        const sectionHeight =
-            section.clientHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-        ) {
-
-            currentSection =
-                section.getAttribute("id");
-
-        }
-
-    });
-
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (
-            link.getAttribute("href") ===
-            "#" + currentSection
-        ) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-
-/* =========================
-   BACK TO TOP
-========================= */
-
-const backTop =
-    document.getElementById("backTop");
-
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 500) {
-
-        backTop.classList.add("show");
-
-    } else {
-
-        backTop.classList.remove("show");
-
-    }
-
-});
-
-
-backTop.addEventListener("click", () => {
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
-});
-
-
-/* =========================
-   CURRENT YEAR
-========================= */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-/* =========================
-   MOUSE PARALLAX
-========================= */
-
-const heroImage =
-    document.querySelector(".hero-image");
-
-
-document.addEventListener("mousemove", (event) => {
-
+  },
+  { passive: true }
+);
+
+if (backTop) {
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+const yearElement = document.getElementById("year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+const heroImage = document.querySelector(".hero-image");
+if (heroImage) {
+  document.addEventListener("mousemove", (event) => {
     if (window.innerWidth < 900) return;
+    const x = (window.innerWidth / 2 - event.clientX) / 45;
+    const y = (window.innerHeight / 2 - event.clientY) / 45;
+    heroImage.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  });
+}
 
-    const x =
-        (window.innerWidth / 2 - event.clientX) / 50;
+document.querySelectorAll(".glow-card").forEach((card) => {
+  card.addEventListener("mousemove", (event) => {
+    if (window.innerWidth < 900) return;
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
 
-    const y =
-        (window.innerHeight / 2 - event.clientY) / 50;
+    card.style.setProperty("--mx", `${x}px`);
+    card.style.setProperty("--my", `${y}px`);
 
-    heroImage.style.transform =
-        `translate(${x}px, ${y}px)`;
+    if (card.classList.contains("project-card")) {
+      const rotateX = (y - rect.height / 2) / 18;
+      const rotateY = (rect.width / 2 - x) / 18;
+      card.style.transition = "none";
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    }
+  });
 
+  card.addEventListener("mouseleave", () => {
+    if (card.classList.contains("project-card")) {
+      card.style.transition = "";
+      card.style.transform = "";
+    }
+  });
 });
 
 
-/* =========================
-   PROJECT CARD TILT
-========================= */
+/* ============================================================
+   Kalkulator Subnet & VLSM (IPv4)
+   Semua angka diproses sebagai bilangan 32-bit tanpa tanda.
+   ============================================================ */
+(function () {
+  const subnetForm = document.getElementById("subnetForm");
+  const vlsmForm = document.getElementById("vlsmForm");
+  if (!subnetForm || !vlsmForm) return;
 
-const projectCards =
-    document.querySelectorAll(".project-card");
+  function parseIp(text) {
+    const parts = text.trim().split(".");
+    if (parts.length !== 4) return null;
+    let value = 0;
+    for (const part of parts) {
+      if (!/^\d{1,3}$/.test(part)) return null;
+      const n = Number(part);
+      if (n > 255) return null;
+      value = value * 256 + n;
+    }
+    return value;
+  }
 
+  function toIp(value) {
+    return [24, 16, 8, 0].map((shift) => (value >>> shift) & 255).join(".");
+  }
 
-projectCards.forEach(card => {
+  function maskFromPrefix(prefix) {
+    return prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+  }
 
-    card.addEventListener("mousemove", (event) => {
+  function parseCidr(text) {
+    const match = text.trim().match(/^([\d.]+)\/(\d{1,2})$/);
+    if (!match) return null;
+    const ip = parseIp(match[1]);
+    const prefix = Number(match[2]);
+    if (ip === null || prefix > 32) return null;
+    return { ip, prefix };
+  }
 
-        const rect =
-            card.getBoundingClientRect();
+  function describe(ip, prefix) {
+    const mask = maskFromPrefix(prefix);
+    const network = (ip & mask) >>> 0;
+    const broadcast = (network | (~mask >>> 0)) >>> 0;
+    const total = 2 ** (32 - prefix);
+    let hosts;
+    let first;
+    let last;
+    if (prefix === 32) {
+      hosts = 1; first = network; last = network;
+    } else if (prefix === 31) {
+      hosts = 2; first = network; last = broadcast;
+    } else {
+      hosts = total - 2; first = network + 1; last = broadcast - 1;
+    }
+    return { mask, network, broadcast, total, hosts, first, last };
+  }
 
-        const x =
-            event.clientX - rect.left;
+  function ipClass(ip) {
+    const first = ip >>> 24;
+    if (first < 128) return "A";
+    if (first < 192) return "B";
+    if (first < 224) return "C";
+    if (first < 240) return "D (multicast)";
+    return "E (reserved)";
+  }
 
-        const y =
-            event.clientY - rect.top;
+  function isPrivate(ip) {
+    const a = ip >>> 24;
+    const b = (ip >>> 16) & 255;
+    return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+  }
 
-        const centerX =
-            rect.width / 2;
+  function addRow(list, label, value) {
+    const row = document.createElement("div");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = value;
+    row.append(dt, dd);
+    list.appendChild(row);
+  }
 
-        const centerY =
-            rect.height / 2;
+  subnetForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const error = document.getElementById("subnetError");
+    const result = document.getElementById("subnetResult");
+    result.textContent = "";
+    error.textContent = "";
 
-        const rotateX =
-            (y - centerY) / 15;
+    const parsed = parseCidr(document.getElementById("subnetInput").value);
+    if (!parsed) {
+      error.textContent = "Format tidak valid. Contoh: 192.168.10.70/26";
+      return;
+    }
+    const d = describe(parsed.ip, parsed.prefix);
+    addRow(result, "Network", `${toIp(d.network)}/${parsed.prefix}`);
+    addRow(result, "Subnet mask", toIp(d.mask));
+    addRow(result, "Wildcard mask", toIp(~d.mask >>> 0));
+    addRow(result, "Broadcast", toIp(d.broadcast));
+    addRow(result, "Host pertama", toIp(d.first));
+    addRow(result, "Host terakhir", toIp(d.last));
+    addRow(result, "Jumlah host usable", d.hosts.toLocaleString("id-ID"));
+    addRow(result, "Total alamat", d.total.toLocaleString("id-ID"));
+    addRow(result, "Kelas / jenis", `${ipClass(parsed.ip)} / ${isPrivate(parsed.ip) ? "private" : "public"}`);
+  });
 
-        const rotateY =
-            (centerX - x) / 15;
+  vlsmForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const error = document.getElementById("vlsmError");
+    const result = document.getElementById("vlsmResult");
+    result.textContent = "";
+    error.textContent = "";
 
-        card.style.transform =
-            `perspective(800px)
-             rotateX(${rotateX}deg)
-             rotateY(${rotateY}deg)
-             translateY(-5px)`;
+    const base = parseCidr(document.getElementById("vlsmNetwork").value);
+    if (!base) {
+      error.textContent = "Network awal tidak valid. Contoh: 192.168.10.0/24";
+      return;
+    }
 
+    const lines = document.getElementById("vlsmHosts").value
+      .split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.length === 0) {
+      error.textContent = "Isi minimal satu kebutuhan host.";
+      return;
+    }
+
+    const needs = [];
+    for (const line of lines) {
+      const match = line.match(/^(.+?)\s*[:=,]\s*(\d+)$/);
+      if (!match || Number(match[2]) < 1) {
+        error.textContent = `Baris tidak valid: "${line}". Pakai format nama:jumlah`;
+        return;
+      }
+      needs.push({ name: match[1].trim(), hosts: Number(match[2]) });
+    }
+
+    // Subnet terbesar dialokasikan lebih dulu agar tidak ada celah.
+    needs.sort((a, b) => b.hosts - a.hosts);
+
+    const baseMask = maskFromPrefix(base.prefix);
+    let cursor = (base.ip & baseMask) >>> 0;
+    const limit = (cursor | (~baseMask >>> 0)) >>> 0;
+    const rows = [];
+
+    for (const need of needs) {
+      let hostBits = 2; // minimal /30 untuk host biasa
+      while (2 ** hostBits - 2 < need.hosts) hostBits++;
+      const prefix = 32 - hostBits;
+      if (prefix < base.prefix) {
+        error.textContent = `Kebutuhan "${need.name}" (${need.hosts} host) lebih besar dari network awal.`;
+        return;
+      }
+      const size = 2 ** hostBits;
+      if (cursor + size - 1 > limit) {
+        error.textContent = `Ruang alamat habis saat mengalokasikan "${need.name}". Gunakan network yang lebih besar.`;
+        return;
+      }
+      const d = describe(cursor, prefix);
+      rows.push({ name: need.name, need: need.hosts, d, prefix });
+      cursor += size;
+    }
+
+    const table = document.createElement("table");
+    const head = document.createElement("tr");
+    ["Subnet", "Butuh", "Network", "Mask", "Range host", "Broadcast"].forEach((text) => {
+      const th = document.createElement("th");
+      th.textContent = text;
+      head.appendChild(th);
     });
+    const thead = document.createElement("thead");
+    thead.appendChild(head);
+    table.appendChild(thead);
 
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.transform =
-            "perspective(800px) rotateX(0) rotateY(0)";
-
+    const tbody = document.createElement("tbody");
+    rows.forEach((r) => {
+      const tr = document.createElement("tr");
+      [
+        r.name,
+        `${r.need} (${r.d.hosts} usable)`,
+        `${toIp(r.d.network)}/${r.prefix}`,
+        toIp(r.d.mask),
+        `${toIp(r.d.first)} - ${toIp(r.d.last)}`,
+        toIp(r.d.broadcast)
+      ].forEach((text) => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     });
+    table.appendChild(tbody);
+    result.appendChild(table);
+  });
 
-});
+  const tabs = document.querySelectorAll(".subnet-tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      subnetForm.hidden = tab.dataset.tab !== "calc";
+      vlsmForm.hidden = tab.dataset.tab !== "vlsm";
+    });
+  });
+
+  // Tampilkan hasil awal supaya kalkulator tidak tampak kosong
+  subnetForm.dispatchEvent(new Event("submit", { cancelable: true }));
+})();

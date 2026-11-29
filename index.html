@@ -1,458 +1,416 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Portofolio Tobar Raihan: praktikum jaringan Cisco dan MikroTik, Linux, infrastruktur kabel, serta security lab dasar.">
-    <title>Portfolio | Tobar Raihan</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio Tobar Raihan: praktikum jaringan Cisco dan MikroTik, Linux, infrastruktur kabel, serta security lab dasar.">
+  <title>Portfolio | Tobar Raihan</title>
+  <meta name="theme-color" content="#09110d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tobar Raihan | Portofolio Jaringan &amp; Linux">
+  <meta property="og:description" content="Siswa TKJ SMKN 1 Tambelang: Cisco, MikroTik, Linux, terminasi kabel, dan security lab dasar.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Loading Screen -->
-    <div class="loader">
-        <div class="loader-circle"></div>
-        <p>Loading...</p>
+  <div class="loader">
+    <div class="loader-circle"></div>
+    <p>Loading...</p>
+  </div>
+
+  <div class="background" aria-hidden="true">
+    <div class="mountain-photo"></div>
+    <div class="mountain-overlay"></div>
+    <div class="mist mist-1"></div>
+    <div class="mist mist-2"></div>
+    <div class="floating-objects">
+      <span class="float-item item-1"></span>
+      <span class="float-item item-2"></span>
+      <span class="float-item item-3"></span>
+      <span class="float-item item-4"></span>
+      <svg class="float-leaf leaf-1" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+      </svg>
+      <svg class="float-leaf leaf-2" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+      </svg>
+      <svg class="float-leaf leaf-3" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+      </svg>
     </div>
+  </div>
 
-    <!-- Background -->
-    <div class="background">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+  <header class="navbar">
+    <a href="#home" class="logo"><span>&lt;</span>TR<span>/&gt;</span></a>
 
-    <!-- Navbar -->
-    <header class="navbar">
-        <a href="#home" class="logo">
-            <span>&lt;</span>TR<span>/&gt;</span>
-        </a>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">Tentang</a>
+      <a href="#education" class="nav-link">Pendidikan</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Project</a>
+      <a href="#lab" class="nav-link">Lab</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+      <a href="#contact" class="nav-link">Kontak</a>
+    </nav>
 
-        <nav class="nav-menu">
-            <a href="#home" class="nav-link active">Home</a>
-            <a href="#about" class="nav-link">Tentang</a>
-            <a href="#education" class="nav-link">Pendidikan</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#projects" class="nav-link">Project</a>
-            <a href="#lab" class="nav-link">Lab</a>
-            <a href="#contact" class="nav-link">Kontak</a>
-        </nav>
+    <button class="menu-button" id="menuButton" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </header>
 
-        <button class="menu-button" id="menuButton">
-            ☰
-        </button>
-    </header>
+  <main>
+    <section id="home" class="hero section">
+      <div class="hero-content hero-enter">
+        <p class="small-title">
+          <span class="status-dot"></span>
+          Terbuka untuk kesempatan PKL
+        </p>
 
+        <h1>
+          Halo, saya
+          <span class="gradient-text">Tobar Raihan</span>
+        </h1>
 
-    <main>
+        <p class="hero-role">
+          Saya seorang
+          <span id="typing">Network Enthusiast</span>
+        </p>
 
-        <!-- HOME -->
-        <section id="home" class="hero section">
+        <p class="hero-description">
+          Siswa TKJ SMKN 1 Tambelang yang fokus pada jaringan (Cisco &amp; MikroTik), administrasi Linux, dan dasar pengembangan web. Tujuan saya: menjadi Network Engineer.
+        </p>
 
-            <div class="hero-content reveal">
+        <div class="hero-buttons">
+          <a href="#projects" class="btn primary">Lihat Project</a>
+          <a href="#contact" class="btn secondary">Hubungi Saya</a>
+          <a href="cv.html" class="btn secondary">Lihat CV</a>
+        </div>
 
-                <p class="small-title">
-                    <span class="status-dot"></span>
-                    Available for learning
-                </p>
+        <div class="social-links">
+          <a href="https://github.com/ReyzzWoW" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+          <a href="https://www.instagram.com/itz.niki0_0" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a href="mailto:tobarraihan754@gmail.com" aria-label="Email">Email</a>
+        </div>
+      </div>
 
-                <h1>
-                    Halo, saya
-                    <span class="gradient-text">Tobar Raihan</span>
-                </h1>
+      <div class="hero-image hero-enter">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <div class="profile-container">
+          <img src="assets/profile.jpg" alt="Foto Tobar Raihan" class="profile-image" width="733" height="1100" fetchpriority="high" decoding="async">
+        </div>
 
-                <h2>
-                    Saya seorang
-                    <span id="typing"></span>
-                </h2>
+        <div class="floating-card card-1">
+          <span class="badge-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <div>
+            <strong>Programming</strong>
+            <small>Learning</small>
+          </div>
+        </div>
 
-                <p class="hero-description">
-                    Seorang pelajar yang sedang mempelajari dunia
-                    programming, jaringan komputer, dan pengembangan
-                    website.
-                </p>
+        <div class="floating-card card-2">
+          <span class="badge-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Networking</strong>
+            <small>Learning</small>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn primary">
-                        Lihat Project
-                    </a>
+    <section id="about" class="section">
+      <div class="section-title reveal">
+        <span>01</span>
+        <h2>Tentang Saya</h2>
+        <p>Kenalan sedikit, manusia di balik kode.</p>
+      </div>
 
-                    <a href="#contact" class="btn secondary">
-                        Hubungi Saya
-                    </a>
-                    <a href="cv.html" class="btn secondary">
-                        Lihat CV
-                    </a>
-                </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h3>
+            Saya sedang membangun
+            <span class="gradient-text">kemampuan saya.</span>
+          </h3>
 
-                <div class="social-links">
+          <p>
+            Saya siswa kelas XI jurusan Teknik Komputer dan Jaringan. Saya senang merancang topologi jaringan, mengonfigurasi router, dan mengutak-atik Linux lewat terminal.
+          </p>
 
-                    <a href="#" aria-label="GitHub">
-                        GitHub
-                    </a>
+          <p>
+            Semua yang ada di halaman ini berasal dari praktikum dan simulasi mandiri. Saya masih belajar, jadi setiap error saya catat sebagai bahan belajar berikutnya.
+          </p>
 
-                    <a href="#" aria-label="Instagram">
-                        Instagram
-                    </a>
-
-                    <a href="#" aria-label="Email">
-                        Email
-                    </a>
-
-                </div>
-
+          <div class="about-info">
+            <div class="glow-card">
+              <span>Nama</span>
+              <strong>Tobar Raihan</strong>
             </div>
-
-
-            <div class="hero-image reveal">
-
-                <div class="image-decoration"></div>
-
-                <div class="profile-container">
-
-                    <img
-                        src="assets/profile.jpg"
-                        alt="Foto Tobar Raihan"
-                        class="profile-image"
-                    >
-
-                </div>
-
-                <div class="floating-card card-1">
-                    <span>💻</span>
-                    <div>
-                        <strong>Programming</strong>
-                        <small>Learning</small>
-                    </div>
-                </div>
-
-                <div class="floating-card card-2">
-                    <span>🌐</span>
-                    <div>
-                        <strong>Networking</strong>
-                        <small>Learning</small>
-                    </div>
-                </div>
-
+            <div class="glow-card">
+              <span>Fokus</span>
+              <strong>Jaringan &amp; Linux</strong>
             </div>
-
-        </section>
-
-
-        <!-- ABOUT -->
-        <section id="about" class="section">
-
-            <div class="section-title reveal">
-                <span>01</span>
-                <h2>Tentang Saya</h2>
-                <p>Kenalan sedikit, manusia di balik kode.</p>
+            <div class="glow-card">
+              <span>Learning</span>
+              <strong>Cisco, MikroTik, Linux CLI</strong>
             </div>
-
-
-            <div class="about-grid">
-
-                <div class="about-text reveal">
-
-                    <h3>
-                        Saya sedang membangun
-                        <span class="gradient-text">
-                            kemampuan saya.
-                        </span>
-                    </h3>
-
-                    <p>
-                        Saya adalah seorang pelajar yang tertarik
-                        dengan teknologi, programming, jaringan
-                        komputer, dan pengembangan website.
-                    </p>
-
-                    <p>
-                        Saat ini saya masih dalam tahap belajar.
-                        Jadi kalau ada kode error, itu bukan bug.
-                        Tapi pelajaran bagi saya.
-                    </p>
-
-                    <div class="about-info">
-
-                        <div>
-                            <span>Nama</span>
-                            <strong>Tobar Raihan</strong>
-                        </div>
-
-                        <div>
-                            <span>Fokus</span>
-                            <strong>Programming & Networking</strong>
-                        </div>
-
-                        <div>
-                            <span>Learning</span>
-                            <strong>HTML, CSS, JS, Python</strong>
-                        </div>
-
-                        <div>
-                            <span>Goal</span>
-                            <strong>Network Engineer</strong>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="about-card reveal">
-
-                    <div class="code-window">
-
-                        <div class="window-header">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <pre><code>
-const developer = {
-    name: "Tobar Raihan",
-
-    skills: [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Python",
-        "Networking"
-    ],
-
-    learning: true,
-
-    coffee: "probably"
-
-    brain: "completely fried"
-};
-                        </code></pre>
-
-                    </div>
-
-                </div>
-
+            <div class="glow-card">
+              <span>Goal</span>
+              <strong>Network Engineer</strong>
             </div>
+          </div>
+        </div>
 
-        </section>
-
-
-        <!-- EDUCATION  -->
-        <section id="education" class="section">
-
-            <div class="section-title reveal">
-                <span>02</span>
-                <h2>Pendidikan</h2>
-                <p>Tempat saya mengumpulkan ilmu dan tugas.</p>
+        <div class="about-card reveal">
+          <div class="code-window">
+            <div class="window-header">
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
+            <pre><code>const tobar = {
+  school: "SMKN 1 Tambelang",
+  major: "TKJ (kelas XI)",
+  focus: ["Cisco", "MikroTik", "Linux"],
+  alsoLearning: ["HTML/CSS/JS", "Python"],
+  goal: "Network Engineer",
+  status: "terbuka untuk PKL"
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="education" class="section">
+      <div class="section-title reveal">
+        <span>02</span>
+        <h2>Pendidikan</h2>
+        <p>Tempat saya mengumpulkan ilmu dan tugas.</p>
+      </div>
 
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <span class="timeline-year">
-                            2025 - Sekarang
-                        </span>
-                        <h3>
-                            Sekolah Menengah Kejuruan Negeri 1 Tambelang
-                        </h3>
-                        <p>
-                            Jurusan Teknik Komputer dan Jaringan.
-                        </p>
-                        <div class="tag">
-                            TKJ
-                        </div>
-                    </div>
-                </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glow-card">
+            <span class="timeline-year">2025 - Sekarang</span>
+            <h3>Sekolah Menengah Kejuruan Negeri 1 Tambelang</h3>
+            <p>Jurusan Teknik Komputer dan Jaringan.</p>
+            <div class="tag">TKJ</div>
+          </div>
+        </div>
 
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glow-card">
+            <span class="timeline-year">2022 - 2025</span>
+            <h3>Sekolah Menengah Pertama Negeri 1 Tambelang</h3>
+            <p>Masa awal mengenal teknologi dan komputer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <span class="timeline-year">
-                            Sebelumnya
-                        </span>
-                        <h3>
-                            Sekolah Menengah Pertama Negeri 1 Tambelang
-                        </h3>
-                        <p>
-                            Masa awal mengenal teknologi dan
-                            komputer.
-                        </p>
-                    </div>
-                </div>
+    <section id="skills" class="section">
+      <div class="section-title reveal">
+        <span>03</span>
+        <h2>Skills</h2>
+        <p>Level jujur, dengan bukti di project terkait.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glow-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3>Networking</h3>
+          <p>Cisco Packet Tracer, VLAN, OSPF, DHCP, DNS, VLSM, dan dasar konfigurasi MikroTik.</p>
+          <div class="skill-level" role="img" aria-label="Level Dasar-Menengah"><i class="on"></i><i class="on"></i><i class=""></i></div>
+          <span>Dasar-Menengah &bull; <a class="skill-proof" href="#project-1">Project 01-02</a></span>
+        </div>
+
+        <div class="skill-card glow-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-5"></path>
+              <path d="M9 8V2"></path>
+              <path d="M15 8V2"></path>
+              <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+            </svg>
+          </div>
+          <h3>Infrastruktur</h3>
+          <p>Dasar terminasi dan pengujian kabel Fiber Optik, UTP, dan Koaksial.</p>
+          <div class="skill-level" role="img" aria-label="Level Dasar-Menengah"><i class="on"></i><i class="on"></i><i class=""></i></div>
+          <span>Dasar-Menengah &bull; <a class="skill-proof" href="#project-3">Project 03</a></span>
+        </div>
+
+        <div class="skill-card glow-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <h3>Linux</h3>
+          <p>Linux Dual-Boot, manajemen partisi UEFI/GPT, GRUB, USB Bootable, dan Linux CLI.</p>
+          <div class="skill-level" role="img" aria-label="Level Dasar-Menengah"><i class="on"></i><i class="on"></i><i class=""></i></div>
+          <span>Dasar-Menengah &bull; <a class="skill-proof" href="#project-4">Project 04</a></span>
+        </div>
+
+        <div class="skill-card glow-card reveal">
+          <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="10 13 8 15 10 17"></polyline><polyline points="14 17 16 15 14 13"></polyline></svg></div>
+          <h3>Python</h3>
+          <p>Scripting dasar, logika program, serta simulasi validasi keamanan database lokal.</p>
+          <div class="skill-level" role="img" aria-label="Level Dasar"><i class="on"></i><i class=""></i><i class=""></i></div>
+          <span>Dasar &bull; <a class="skill-proof" href="#project-5">Project 05</a></span>
+        </div>
+
+        <div class="skill-card glow-card reveal">
+          <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg></div>
+          <h3>JavaScript</h3>
+          <p>Manipulasi DOM, interaksi antarmuka, dan serta kalkulator subnet &amp; VLSM di halaman ini.</p>
+          <div class="skill-level" role="img" aria-label="Level Dasar"><i class="on"></i><i class=""></i><i class=""></i></div>
+          <span>Dasar &bull; <a class="skill-proof" href="#subnet">Kalkulator subnet</a></span>
+        </div>
+
+        <div class="skill-card glow-card reveal">
+          <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+          <h3>HTML &amp; CSS</h3>
+          <p>Struktur halaman web, semantic HTML, styling, dan responsive design.</p>
+          <div class="skill-level" role="img" aria-label="Level Dasar-Menengah"><i class="on"></i><i class="on"></i><i class=""></i></div>
+          <span>Dasar-Menengah &bull; <a class="skill-proof" href="#home">Situs ini</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-title reveal">
+        <span>04</span>
+        <h2>Projects</h2>
+        <p>Dokumentasi praktikum jaringan, Linux, infrastruktur, dan security lab.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card glow-card reveal">
+          <div class="project-image project-canopy">
+            <span>NETWORK</span>
+          </div>
+          <div class="project-content">
+            <span class="project-number" id="project-1">01</span>
+            <h3>Topologi Enterprise Multi-VLAN, OSPF &amp; VLSM</h3>
+            <p>Perancangan jaringan antar-divisi menggunakan VLAN, Router-on-a-Stick, OSPF Area 0, DHCP, dan pembagian alamat IP dengan VLSM.</p>
+            <details class="project-details"><summary>Yang dikerjakan</summary><ul><li>Router-on-a-Stick: satu link trunk, dua sub-interface (VLAN 10 &amp; 20).</li><li>VLSM: /26 untuk 60 host Lab, /27 untuk 28 host Staff, tanpa membuang alamat.</li><li>DHCP pool per VLAN dengan alamat gateway yang dikecualikan.</li></ul></details>
+          <div class="project-tags"><span>Cisco</span><span>OSPF</span><span>VLSM</span></div>
+            <a href="downloads/topologi-ospf-vlsm-tobar.txt" class="project-link" download>Unduh konfigurasi Cisco (.txt) &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card glow-card reveal">
+          <div class="project-image project-timber">
+            <span>MIKROTIK</span>
+          </div>
+          <div class="project-content">
+            <span class="project-number" id="project-2">02</span>
+            <h3>Konfigurasi MikroTik Gateway, DHCP &amp; Firewall NAT</h3>
+            <p>Konfigurasi IP WAN/LAN, DHCP Server, DNS cache, Src-NAT Masquerade, dan aturan firewall dasar.</p>
+            <details class="project-details"><summary>Yang dikerjakan</summary><ul><li>WAN/LAN, default route, dan DNS cache.</li><li>DHCP Server lengkap dengan pool, network, dan gateway.</li><li>Firewall input: allow LAN, drop invalid, dan drop semua dari WAN.</li></ul></details>
+          <div class="project-tags"><span>MikroTik</span><span>DHCP</span><span>Firewall NAT</span></div>
+            <a href="downloads/mikrotik-gateway-nat-tobar.rsc" class="project-link" download>Unduh konfigurasi MikroTik (.rsc) &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card glow-card reveal">
+          <div class="project-image project-moss">
+            <span>INFRASTRUKTUR</span>
+          </div>
+          <div class="project-content">
+            <span class="project-number" id="project-3">03</span>
+            <h3>Terminasi Kabel Fiber Optik, UTP &amp; Koaksial</h3>
+            <p>Pengenalan standar terminasi kabel, urutan warna UTP T568B, serta pemeriksaan konektivitas jaringan fisik.</p>
+            <details class="project-details"><summary>Yang dikerjakan</summary><ul><li>Urutan warna UTP T568B dan uji dengan LAN tester.</li><li>Alur fiber: strip, bersihkan, cleave, pasang konektor SC/UPC.</li><li>Verifikasi dengan VFL dan Optical Power Meter, plus catatan keselamatan laser.</li></ul></details>
+          <div class="project-tags"><span>Fiber Optik</span><span>UTP</span><span>Koaksial</span></div>
+            <a href="downloads/checklist-terminasi-fo-utp.txt" class="project-link" download>Unduh checklist terminasi (.txt) &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card glow-card reveal">
+          <div class="project-image project-canopy">
+            <span>LINUX</span>
+          </div>
+          <div class="project-content">
+            <span class="project-number" id="project-4">04</span>
+            <h3>Linux Dual-Boot UEFI/GPT &amp; USB Ventoy</h3>
+            <p>Praktik Linux berdampingan dengan Windows, pengelolaan partisi, bootloader GRUB, dan media USB bootable.</p>
+            <details class="project-details"><summary>Yang dikerjakan</summary><ul><li>Instalasi USB Ventoy dan tata letak partisi UEFI/GPT yang aman.</li><li>Langkah pra-instalasi: backup, shrink partisi, matikan Fast Startup.</li><li>Verifikasi jaringan pasca-instalasi lewat CLI.</li></ul></details>
+          <div class="project-tags"><span>Linux</span><span>UEFI/GPT</span><span>Ventoy</span></div>
+            <a href="downloads/panduan-linux-dualboot-tobar.txt" class="project-link" download>Unduh panduan dual-boot (.txt) &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card glow-card reveal">
+          <div class="project-image project-timber">
+            <span>SECURITY</span>
+          </div>
+          <div class="project-content">
+            <span class="project-number" id="project-5">05</span>
+            <h3>Lab Keamanan Web: SQL Injection &amp; Mitigasi</h3>
+            <p>Mempelajari risiko SQL Injection di lab lokal dan mitigasi menggunakan Parameterized Query serta pembatasan percobaan login.</p>
+            <details class="project-details"><summary>Yang dikerjakan</summary><ul><li>Perbandingan langsung query rentan (string concat) vs parameterized.</li><li>Rate limit login dengan lockout sementara.</li><li>Seluruh percobaan dijalankan di database lokal in-memory.</li></ul></details>
+          <div class="project-tags"><span>Python</span><span>SQLite</span><span>Defensive Security</span></div>
+            <a href="downloads/sql-audit-lab-sample.py" class="project-link" download>Unduh script lab (.py) &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="lab" class="section">
+      <div class="section-title reveal">
+        <span>05</span>
+        <h2>Lab &amp; Catatan Teknis</h2>
+        <p>Ringkasan konfigurasi dan materi praktikum.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h3><span class="gradient-text">Practical Workbench</span></h3>
+          <p><strong>Cisco:</strong> VLAN, Router-on-a-Stick, OSPF Area 0, DHCP, dan VLSM.</p>
+          <p><strong>MikroTik:</strong> IP Address, DHCP Server, DNS cache, dan NAT Masquerade.</p>
+          <p><strong>Linux:</strong> administrasi CLI, pengecekan partisi, jaringan, dan media USB bootable.</p>
+          <p><strong>Security:</strong> pembelajaran defensif tentang SQL Injection dan mitigasi menggunakan parameterized query.</p>
+          <a href="cv.html" class="btn secondary">Buka Curriculum Vitae</a>
+        </div>
+
+        <div class="about-card reveal">
+          <div class="code-window">
+            <div class="window-header">
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
-        </section>
-
-
-        <!-- SKILLS -->
-        <section id="skills" class="section">
-
-            <div class="section-title reveal">
-                <span>03</span>
-                <h2>Skills</h2>
-                <p>Teknologi yang sedang saya pelajari.</p>
-            </div>
-
-
-            <div class="skills-grid">
-<div class="skill-card reveal">
-                    <div class="skill-icon">🖧</div>
-                    <h3>Networking</h3>
-                    <p>Cisco Packet Tracer, VLAN, OSPF, DHCP, DNS, VLSM, dan dasar konfigurasi MikroTik.</p>
-                    <div class="skill-bar"><div style="--progress: 35%"></div></div>
-                    <span>Sedang dipelajari</span>
-                </div>
-<div class="skill-card reveal">
-                    <div class="skill-icon">🔌</div>
-                    <h3>Infrastruktur</h3>
-                    <p>Dasar terminasi dan pengujian kabel Fiber Optik, UTP, dan Koaksial.</p>
-                    <div class="skill-bar"><div style="--progress: 35%"></div></div>
-                    <span>Sedang dipelajari</span>
-                </div>
-<div class="skill-card reveal">
-                    <div class="skill-icon">🐧</div>
-                    <h3>Linux</h3>
-                    <p>Linux Dual-Boot, manajemen partisi UEFI/GPT, GRUB, USB Bootable, dan Linux CLI.</p>
-                    <div class="skill-bar"><div style="--progress: 35%"></div></div>
-                    <span>Sedang dipelajari</span>
-                </div>
-<div class="skill-card reveal">
-                    <div class="skill-icon">⌘</div>
-                    <h3>Python</h3>
-                    <p>Scripting dasar, logika program, serta simulasi validasi keamanan database lokal.</p>
-                    <div class="skill-bar"><div style="--progress: 35%"></div></div>
-                    <span>Sedang dipelajari</span>
-                </div>
-<div class="skill-card reveal">
-                    <div class="skill-icon">JS</div>
-                    <h3>JavaScript</h3>
-                    <p>Manipulasi DOM, interaksi antarmuka, dan logika kalkulator subnetting.</p>
-                    <div class="skill-bar"><div style="--progress: 35%"></div></div>
-                    <span>Sedang dipelajari</span>
-                </div>
-<div class="skill-card reveal">
-                    <div class="skill-icon">#</div>
-                    <h3>HTML & CSS</h3>
-                    <p>Struktur halaman web, semantic HTML, styling, dan responsive design.</p>
-                    <div class="skill-bar"><div style="--progress: 35%"></div></div>
-                    <span>Sedang dipelajari</span>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section">
-            <div class="section-title reveal">
-                <span>04</span>
-                <h2>Projects</h2>
-                <p>Dokumentasi praktikum jaringan, Linux, infrastruktur, dan security lab.</p>
-            </div>
-
-            <div class="projects-grid">
-                <article class="project-card reveal">
-                    <div class="project-image project-network">
-                        <span>NETWORK</span>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-number">01</span>
-                        <h3>Topologi Enterprise Multi-VLAN, OSPF & VLSM</h3>
-                        <p>Perancangan jaringan antar-divisi menggunakan VLAN, Router-on-a-Stick, OSPF Area 0, DHCP, dan pembagian alamat IP dengan VLSM.</p>
-                        <div class="project-tags"><span>Cisco</span><span>OSPF</span><span>VLSM</span></div>
-                        <a href="downloads/topologi-ospf-vlsm-tobar.txt" class="project-link" download>Unduh catatan / konfigurasi →</a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-image project-web">
-                        <span>MIKROTIK</span>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-number">02</span>
-                        <h3>Konfigurasi MikroTik Gateway, DHCP & Firewall NAT</h3>
-                        <p>Konfigurasi IP WAN/LAN, DHCP Server, DNS cache, Src-NAT Masquerade, dan aturan firewall dasar.</p>
-                        <div class="project-tags"><span>MikroTik</span><span>DHCP</span><span>Firewall NAT</span></div>
-                        <a href="downloads/mikrotik-gateway-nat-tobar.rsc" class="project-link" download>Unduh catatan / konfigurasi →</a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-image project-python">
-                        <span>INFRASTRUKTUR</span>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-number">03</span>
-                        <h3>Terminasi Kabel Fiber Optik, UTP & Koaksial</h3>
-                        <p>Pengenalan standar terminasi kabel, urutan warna UTP T568B, serta pemeriksaan konektivitas jaringan fisik.</p>
-                        <div class="project-tags"><span>Fiber Optik</span><span>UTP</span><span>Koaksial</span></div>
-                        <a href="downloads/checklist-terminasi-fo-utp.txt" class="project-link" download>Unduh catatan / konfigurasi →</a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-image project-python">
-                        <span>LINUX</span>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-number">04</span>
-                        <h3>Linux Dual-Boot UEFI/GPT & USB Ventoy</h3>
-                        <p>Praktik Linux berdampingan dengan Windows, pengelolaan partisi, bootloader GRUB, dan media USB bootable.</p>
-                        <div class="project-tags"><span>Linux</span><span>UEFI/GPT</span><span>Ventoy</span></div>
-                        <a href="downloads/panduan-linux-dualboot-tobar.txt" class="project-link" download>Unduh catatan / konfigurasi →</a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-image project-python">
-                        <span>SECURITY</span>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-number">05</span>
-                        <h3>Lab Keamanan Web: SQL Injection & Mitigasi</h3>
-                        <p>Mempelajari risiko SQL Injection di lab lokal dan mitigasi menggunakan Parameterized Query serta pembatasan percobaan login.</p>
-                        <div class="project-tags"><span>Python</span><span>SQLite</span><span>Defensive Security</span></div>
-                        <a href="downloads/sql-audit-lab-sample.py" class="project-link" download>Unduh catatan / konfigurasi →</a>
-                    </div>
-                </article>
-            </div>
-
-        </section>
-
-
-        
-
-        <!-- LAB & CATATAN -->
-        <section id="lab" class="section">
-            <div class="section-title reveal">
-                <span>05</span>
-                <h2>Lab & Catatan Teknis</h2>
-                <p>Ringkasan konfigurasi dan materi praktikum.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <h3><span class="gradient-text">Practical Workbench</span></h3>
-                    <p><strong>Cisco:</strong> VLAN, Router-on-a-Stick, OSPF Area 0, DHCP, dan VLSM.</p>
-                    <p><strong>MikroTik:</strong> IP Address, DHCP Server, DNS cache, dan NAT Masquerade.</p>
-                    <p><strong>Linux:</strong> administrasi CLI, pengecekan partisi, jaringan, dan media USB bootable.</p>
-                    <p><strong>Security:</strong> pembelajaran defensif tentang SQL Injection dan mitigasi menggunakan parameterized query.</p>
-                    <a href="cv.html" class="btn secondary">Buka Curriculum Vitae</a>
-                </div>
-                <div class="about-card reveal">
-                    <div class="code-window">
-                        <div class="window-header"><span></span><span></span><span></span></div>
-                        <pre><code>! Cisco IOS - contoh konfigurasi OSPF
+            <pre><code>! Cisco IOS - contoh konfigurasi OSPF
 router ospf 1
  network 192.168.10.0 0.0.0.255 area 0
 
@@ -461,112 +419,124 @@ router ospf 1
 add chain=srcnat out-interface=ether1 action=masquerade
 
 # Linux - cek perangkat blok
-lsblk -f
-                        </code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="section contact-section">
-
-            <div class="section-title reveal">
-                <span>06</span>
-                <h2>Kontak</h2>
-                <p>Mau ngobrol atau punya project?</p>
-            </div>
-
-            <div class="contact-container reveal">
-                <div class="contact-text">
-                    <h3>
-                        Let's build something
-                        <span class="gradient-text">
-                            interesting.
-                        </span>
-                    </h3>
-                    <p>
-                        Hubungi saya melalui salah satu platform
-                        berikut.
-                    </p>
-                </div>
-
-
-                <div class="contact-links">
-
-                    <a href="mailto:tobarraihan754@gmail.com"
-                       class="contact-item">
-
-                        <span class="contact-icon">
-                            @
-                        </span>
-
-                        <div>
-                            <small>Email</small>
-                            <strong>
-                                tobarraihan754@gmail.com
-                            </strong>
-                        </div>
-                    </a>
-
-
-                    <a href="#"
-                       class="contact-item">
-
-                        <span class="contact-icon">
-                            GH
-                        </span>
-
-                        <div>
-                            <small>GitHub</small>
-                            <strong>
-                                github.com/username
-                            </strong>
-                        </div>
-                    </a>
-
-
-                    <a href="https://www.instagram.com/itz.niki0_0"
-                       class="contact-item">
-
-                        <span class="contact-icon">
-                            IG
-                        </span>
-
-                        <div>
-                            <small>Instagram</small>
-                            <strong>
-                                @itz.niki0_0
-                            </strong>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="logo">
-                <span>&lt;</span>TR<span>/&gt;</span>
-            </div>
-            <p>
-                Dibuat dengan HTML, CSS & JavaScript.
-            </p>
-            <p>
-                © <span id="year"></span> Tobar Raihan
-            </p>
+lsblk -f</code></pre>
+          </div>
         </div>
-    </footer>
+      </div>
+    
+      <div class="subnet-tool reveal glow-card" id="subnet">
+        <h3>Kalkulator Subnet &amp; VLSM</h3>
+        <p class="subnet-intro">Dibuat dengan JavaScript. Hasilnya bisa dicocokkan dengan perhitungan di Cisco Packet Tracer.</p>
 
-    <!-- Back To Top -->
-    <button id="backTop" class="back-top">
-        ↑
-    </button>
+        <div class="subnet-tabs" role="tablist">
+          <button type="button" class="subnet-tab active" role="tab" aria-selected="true" data-tab="calc">Subnet</button>
+          <button type="button" class="subnet-tab" role="tab" aria-selected="false" data-tab="vlsm">VLSM</button>
+        </div>
 
-    <script src="script.js"></script>
+        <form id="subnetForm" class="subnet-panel" data-panel="calc" autocomplete="off">
+          <label for="subnetInput">Alamat IP / prefix</label>
+          <div class="subnet-row">
+            <input id="subnetInput" type="text" value="192.168.10.70/26" inputmode="text" spellcheck="false">
+            <button type="submit" class="btn primary">Hitung</button>
+          </div>
+          <p class="subnet-error" id="subnetError" role="alert"></p>
+          <dl class="subnet-result" id="subnetResult"></dl>
+        </form>
 
+        <form id="vlsmForm" class="subnet-panel" data-panel="vlsm" hidden autocomplete="off">
+          <label for="vlsmNetwork">Network awal</label>
+          <input id="vlsmNetwork" type="text" value="192.168.10.0/24" spellcheck="false">
+          <label for="vlsmHosts">Kebutuhan host, satu baris per subnet (nama:jumlah)</label>
+          <textarea id="vlsmHosts" rows="4" spellcheck="false">Lab:60
+Staff:28
+Server:10</textarea>
+          <button type="submit" class="btn primary">Bagi dengan VLSM</button>
+          <p class="subnet-error" id="vlsmError" role="alert"></p>
+          <div class="subnet-table-wrap" id="vlsmResult"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="section-title reveal">
+        <span>06</span>
+        <h2>Roadmap</h2>
+        <p>Target belajar dan sertifikasi berikutnya.</p>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-card glow-card reveal">
+          <span class="tag">Sedang dikerjakan</span>
+          <h3>Cisco Networking Academy</h3>
+          <p>Materi Networking Basics dan Switching, Routing &amp; Wireless Essentials dari Cisco NetAcad, menuju CCNA.</p>
+        </div>
+        <div class="roadmap-card glow-card reveal">
+          <span class="tag">Rencana</span>
+          <h3>MikroTik MTCNA</h3>
+          <p>Mendalami RouterOS: bridging, routing, firewall, queue, dan hotspot sampai siap mengikuti sertifikasi MTCNA.</p>
+        </div>
+        <div class="roadmap-card glow-card reveal">
+          <span class="tag">Rencana</span>
+          <h3>PKL di bidang jaringan</h3>
+          <p>Mencari tempat PKL di ISP, vendor jaringan, atau instansi dengan infrastruktur LAN/WAN untuk praktik langsung.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="section-title reveal">
+        <span>07</span>
+        <h2>Kontak</h2>
+        <p>Mau ngobrol atau punya project?</p>
+      </div>
+
+      <div class="contact-container reveal">
+        <div class="contact-text">
+          <h3>
+            Let's build something
+            <span class="gradient-text">interesting.</span>
+          </h3>
+          <p>Hubungi saya melalui salah satu platform berikut.</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:tobarraihan754@gmail.com" class="contact-item glow-card">
+            <span class="contact-icon">@</span>
+            <div>
+              <small>Email</small>
+              <strong>tobarraihan754@gmail.com</strong>
+            </div>
+          </a>
+
+          <a href="https://github.com/ReyzzWoW" target="_blank" rel="noopener noreferrer" class="contact-item glow-card">
+            <span class="contact-icon">GH</span>
+            <div>
+              <small>GitHub</small>
+              <strong>github.com/ReyzzWoW</strong>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/itz.niki0_0" target="_blank" rel="noopener noreferrer" class="contact-item glow-card">
+            <span class="contact-icon">IG</span>
+            <div>
+              <small>Instagram</small>
+              <strong>@itz.niki0_0</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="logo"><span>&lt;</span>TR<span>/&gt;</span></div>
+      <p>Dibuat dengan HTML, CSS &amp; JavaScript &bull; Foto latar pegunungan oleh Bailey Zindel (Unsplash).</p>
+      <p>&copy; <span id="year"></span> Tobar Raihan</p>
+    </div>
+  </footer>
+
+  <button id="backTop" class="back-top" aria-label="Kembali ke atas">&uarr;</button>
+
+  <script src="script.js"></script>
 </body>
 </html>
